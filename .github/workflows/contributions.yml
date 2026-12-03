@@ -1,0 +1,37 @@
+name: Update comic contribution calendar
+
+# Redraws the calendar from GitHub's public contribution data.
+# Commits to this repo update it right away; activity anywhere else is picked up by the hourly run.
+on:
+  schedule:
+    - cron: "17 * * * *"
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: contributions
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Draw the calendar
+        run: |
+          mkdir -p out
+          python3 scripts/contrib_calendar.py ${{ github.repository_owner }} out/contrib-comic.svg
+
+      - name: Publish to the output branch
+        uses: crazy-max/ghaction-github-pages@v4
+        with:
+          build_dir: out
+          target_branch: output
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
