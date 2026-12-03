@@ -12,32 +12,13 @@
 
 <picture><img src="./assets/sec-02-eabca762.svg" width="100%" alt="02 / Tech stack — tools of the trade" /></picture>
 
-<picture><img src="./assets/stack-227ad69c.svg" width="100%" alt="Frontend: HTML, CSS, JavaScript, React, TypeScript. Backend and data: PHP, Laravel, MySQL, MongoDB. Mobile and tools: Flutter, Dart, Expo Go, Git, GitHub, Postman, phpMyAdmin." /></picture>
-
-<p align="center">
-  <picture><img src="https://img.shields.io/badge/HTML5-141414?style=for-the-badge&logo=html5&logoColor=F2C14E" alt="HTML5" /></picture>
-  <picture><img src="https://img.shields.io/badge/CSS3-141414?style=for-the-badge&logo=css3&logoColor=F2C14E" alt="CSS3" /></picture>
-  <picture><img src="https://img.shields.io/badge/JavaScript-141414?style=for-the-badge&logo=javascript&logoColor=F2C14E" alt="JavaScript" /></picture>
-  <picture><img src="https://img.shields.io/badge/TypeScript-141414?style=for-the-badge&logo=typescript&logoColor=F2C14E" alt="TypeScript" /></picture>
-  <picture><img src="https://img.shields.io/badge/React-141414?style=for-the-badge&logo=react&logoColor=F2C14E" alt="React" /></picture>
-  <picture><img src="https://img.shields.io/badge/PHP-141414?style=for-the-badge&logo=php&logoColor=F2C14E" alt="PHP" /></picture>
-  <picture><img src="https://img.shields.io/badge/Laravel-141414?style=for-the-badge&logo=laravel&logoColor=F2C14E" alt="Laravel" /></picture>
-  <picture><img src="https://img.shields.io/badge/Flutter-141414?style=for-the-badge&logo=flutter&logoColor=F2C14E" alt="Flutter" /></picture>
-  <picture><img src="https://img.shields.io/badge/Dart-141414?style=for-the-badge&logo=dart&logoColor=F2C14E" alt="Dart" /></picture>
-  <picture><img src="https://img.shields.io/badge/Expo-141414?style=for-the-badge&logo=expo&logoColor=F2C14E" alt="Expo" /></picture>
-  <picture><img src="https://img.shields.io/badge/MySQL-141414?style=for-the-badge&logo=mysql&logoColor=F2C14E" alt="MySQL" /></picture>
-  <picture><img src="https://img.shields.io/badge/MongoDB-141414?style=for-the-badge&logo=mongodb&logoColor=F2C14E" alt="MongoDB" /></picture>
-  <picture><img src="https://img.shields.io/badge/Git-141414?style=for-the-badge&logo=git&logoColor=F2C14E" alt="Git" /></picture>
-  <picture><img src="https://img.shields.io/badge/GitHub-141414?style=for-the-badge&logo=github&logoColor=F2C14E" alt="GitHub" /></picture>
-  <picture><img src="https://img.shields.io/badge/Postman-141414?style=for-the-badge&logo=postman&logoColor=F2C14E" alt="Postman" /></picture>
-  <picture><img src="https://img.shields.io/badge/VS_Code-141414?style=for-the-badge&logo=visualstudiocode&logoColor=F2C14E" alt="VS Code" /></picture>
-</p>
+<picture><img src="./assets/stack-519c10aa.svg" width="100%" alt="Tech stack. Frontend: HTML, CSS, JavaScript, React, TypeScript. Backend and data: PHP, Laravel, MySQL, MongoDB. Mobile and tools: Flutter, Dart, Expo Go, Git, GitHub, Postman, phpMyAdmin, VS Code." /></picture>
 
 <br />
 
 <picture><img src="./assets/sec-03-d8f8c2a7.svg" width="100%" alt="03 / Core skills" /></picture>
 
-<picture><img src="./assets/skills-8548b4ae.svg" width="100%" alt="Core skills: web and application development; mobile application development; AI-assisted software development; system design and architecture; software testing and debugging; problem solving and analytical thinking; technical documentation and reporting." /></picture>
+<picture><img src="./assets/skills-f19bd5ae.svg" width="100%" alt="Core skills. Primary: web and application development; mobile application development. Also: AI-assisted software development; system design and architecture; software testing and debugging; problem solving and analytical thinking; technical documentation and reporting." /></picture>
 
 <br /><br />
 

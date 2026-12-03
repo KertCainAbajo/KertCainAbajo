@@ -45,12 +45,16 @@ ABOUT_PANELS = [
     ("CAREER FOCUS", "BETTER SYSTEMS, BETTER WORK.", "I aim to apply my technical and leadership experience to improve how organizations work through useful digital systems. I keep learning and follow modern development practices."),
 ]
 
+# (name, Simple Icons file in scripts/icons, or None for a lettered tile)
 STACK = [
-    ("FRONTEND", ["HTML", "CSS", "JavaScript", "React", "TypeScript"]),
-    ("BACKEND & DATA", ["PHP", "Laravel", "MySQL", "MongoDB"]),
-    ("MOBILE & TOOLS", ["Flutter", "Dart", "Expo Go", "Git", "GitHub", "Postman", "phpMyAdmin"]),
+    ("FRONTEND", [("HTML", "html5"), ("CSS", "css"), ("JavaScript", "javascript"), ("React", "react"), ("TypeScript", "typescript")]),
+    ("BACKEND & DATA", [("PHP", "php"), ("Laravel", "laravel"), ("MySQL", "mysql"), ("MongoDB", "mongodb")]),
+    ("MOBILE & TOOLS", [("Flutter", "flutter"), ("Dart", "dart"), ("Expo Go", "expo"), ("Git", "git"), ("GitHub", "github"),
+                        ("Postman", "postman"), ("phpMyAdmin", "phpmyadmin"), ("VS Code", None)]),
 ]
 
+# The first SKILLS_PRIMARY entries get the large feature panel.
+SKILLS_PRIMARY = 2
 SKILLS = [
     "Web & application development",
     "Mobile application development",
@@ -60,9 +64,6 @@ SKILLS = [
     "Problem solving & analytical thinking",
     "Technical documentation & reporting",
 ]
-
-
-
 
 QUOTE = ("Great things are done by a series of small things brought together.", "Vincent van Gogh")
 
@@ -283,53 +284,96 @@ def about():
     write("about.svg", svg(W, H, "".join(b), alt))
 
 
-def chips(x, y, maxw, items, size=15):
-    out, cx, cy = [], x, y
-    for it in items:
-        w = len(it) * size * 0.6 + 26
-        if cx + w > x + maxw:
-            cx, cy = x, cy + 44
-        out.append(f'<rect x="{cx + 3}" y="{cy + 3}" width="{w:.0f}" height="32" rx="16" fill="{INK}"/>'
-                   f'<rect x="{cx}" y="{cy}" width="{w:.0f}" height="32" rx="16" fill="#FFFFFF" stroke="{INK}" stroke-width="2.5"/>'
-                   + text(cx + w / 2, cy + 21.5, it, size, BODY, "700", INK, "middle"))
-        cx += w + 10
-    return out, cy + 32
+def icon(slug, x, y, size, fill=INK):
+    if slug is None:
+        return ""
+    d = (ROOT / "scripts" / "icons" / f"{slug}.path").read_text().strip()
+    return f'<path transform="translate({x:.1f} {y:.1f}) scale({size / 24:.3f})" d="{d}" fill="{fill}"/>'
 
 
 def stack():
-    cols = columns(3)
-    H = 270
+    tier_h, gap, drop = 128, 20, 12  # drop: how much each gutter slopes from left to right
+    H = len(STACK) * (tier_h + gap) - gap + drop + 12
+    right = W - 16
     b = []
-    for i, ((x, w), (label, items)) in enumerate(zip(cols, STACK)):
-        b.append(panel(x, 4, w, H - 16))
-        b.append(f'<rect x="{x + 2}" y="{H - 90}" width="{w - 4}" height="76" fill="url(#dots)" opacity="0.12"/>')
-        c, _ = caption(x - 4, 22, f"0{i + 1} / {label}", 15)
-        b.append(c)
-        ch, _ = chips(x + 18, 80, w - 30, items)
-        b += ch
-    write("stack.svg", svg(W, H, "".join(b), " | ".join(f"{t}: {', '.join(i)}" for t, i in STACK)))
+    for k, (label, items) in enumerate(STACK):
+        y0 = 4 + k * (tier_h + gap)
+        pts = [(4, y0), (right, y0 + drop), (right, y0 + drop + tier_h), (4, y0 + tier_h)]
+        b.append(poly(pts, PAPER))
+        cid = f"t{k}"
+        b.append(f'<clipPath id="{cid}"><polygon points="{" ".join(f"{x},{y}" for x, y in pts)}"/></clipPath>'
+                 f'<g clip-path="url(#{cid})">'
+                 f'<rect x="{right - 260}" y="{y0}" width="260" height="{tier_h + drop}" fill="url(#dotsBig)" opacity="0.14"/>'
+                 f'<rect x="4" y="{y0 - 2}" width="96" height="{tier_h + 20}" fill="{INK}"/></g>')
+        # spine: tier number + rotated label
+        b.append(text(52, y0 + 40, f"0{k + 1}", 30, DISPLAY, "400", YELLOW, "middle"))
+        b.append(f'<line x1="30" y1="{y0 + 52}" x2="74" y2="{y0 + 52}" stroke="{YELLOW}" stroke-width="2"/>')
+        for i, word in enumerate(label.replace(" & ", " &|").split("|")):
+            b.append(text(52, y0 + 74 + i * 17, word, 12.5, LETTER, "900", PAPER, "middle", 'letter-spacing="0.5"'))
+        # tiles
+        x = 124
+        for name, slug in items:
+            ty = y0 + 18 + drop * (x / W)
+            b.append(f'<rect x="{x + 18 + 5}" y="{ty + 5}" width="62" height="62" fill="{INK}"/>'
+                     f'<rect x="{x + 18}" y="{ty}" width="62" height="62" fill="#FFFFFF" stroke="{INK}" stroke-width="3"/>')
+            if slug:
+                b.append(icon(slug, x + 18 + 15, ty + 15, 32))
+            else:
+                b.append(text(x + 49, ty + 41, name.replace(" ", "")[:2].upper(), 24, DISPLAY, "400", INK, "middle"))
+            b.append(text(x + 49, ty + 88, name.upper(), 11.5, LETTER, "900", INK, "middle", 'letter-spacing="0.5"'))
+            x += 100
+    alt = " | ".join(f"{l}: {', '.join(n for n, _ in i)}" for l, i in STACK)
+    write("stack.svg", svg(W, H, "".join(b), alt))
 
 
-def listgrid(name, items, accent, title, numbered=True):
-    cols = columns(2, gutter=24, shadow=5)
-    rowh = 62
-    rows = (len(items) + 1) // 2
-    H = rows * rowh + 14
+def skills():
+    H, top, bot = 350, 4, 350 - 12
+    split_top, split_bot, gutter = 372, 342, 22
+    def edge(y):
+        return split_top + (split_bot - split_top) * (y - top) / (bot - top)
+    right = W - 16
     b = []
-    for i, it in enumerate(items):
-        r, c = divmod(i, 2)
-        x, w = cols[c]
-        if i == len(items) - 1 and len(items) % 2:
-            x, w = 4, W - 8 - 5
-        y = 4 + r * rowh
-        b.append(panel(x, y, w, 46, PAPER, shadow=5, sw=3))
-        b.append(f'<rect x="{x}" y="{y}" width="52" height="46" fill="{accent}" stroke="{INK}" stroke-width="3"/>')
-        label = f"{i + 1:02d}" if numbered else "+"
-        b.append(text(x + 26, y + 34, label, 26, DISPLAY, "400", INK if accent == YELLOW else PAPER, "middle"))
-        b.append(text(x + 70, y + 29, it, 17, BODY, "700"))
-    write(name, svg(W, H, "".join(b), title + ": " + "; ".join(items)))
-
-
+    # feature panel (primary skills)
+    b.append(poly([(4, top), (split_top, top), (split_bot, bot), (4, bot)], YELLOW))
+    b.append(f'<clipPath id="pf"><polygon points="4,{top} {split_top},{top} {split_bot},{bot} 4,{bot}"/></clipPath>'
+             f'<g clip-path="url(#pf)"><circle cx="40" cy="{bot}" r="170" fill="url(#dotsBig)" opacity="0.18"/></g>')
+    c, _ = caption(22, 22, "PRIMARY CLASS", 13, INK)
+    b.append(c.replace(f'fill="{INK}" text-anchor', f'fill="{YELLOW}" text-anchor'))
+    y = 104
+    for i, s in enumerate(SKILLS[:SKILLS_PRIMARY]):
+        b.append(text(26, y, f"{i + 1:02d}", 18, TYPE, "700", INK))
+        for j, line in enumerate(wrap(s.upper(), 22)):
+            b.append(text(26, y + 34 + j * 34, line, 32, DISPLAY, "400", INK, extra='letter-spacing="0.5"'))
+            last = y + 34 + j * 34
+        y = last + 46
+    # supporting skills: 3 on top, 2 below, left edges follow the slanted gutter
+    rest = SKILLS[SKILLS_PRIMARY:]
+    rows = [rest[:3], rest[3:]]
+    mid = top + (bot - top) / 2
+    n = SKILLS_PRIMARY
+    for r, row in enumerate(rows):
+        y0 = top if r == 0 else mid + gutter / 2
+        y1 = mid - gutter / 2 if r == 0 else bot
+        xl_t, xl_b = edge(y0) + gutter, edge(y1) + gutter
+        inner = right - max(xl_t, xl_b)
+        w = (inner - gutter * (len(row) - 1)) / len(row)
+        for c_, s in enumerate(row):
+            n += 1
+            x_r = right - (len(row) - 1 - c_) * (w + gutter)
+            x_l = x_r - w
+            if c_ == 0:
+                pts = [(xl_t, y0), (x_r, y0), (x_r, y1), (xl_b, y1)]
+            else:
+                pts = [(x_l, y0), (x_r, y0), (x_r, y1), (x_l, y1)]
+            fill = "#FFFFFF" if (r + c_) % 2 else PAPER
+            b.append(poly(pts, fill))
+            tx = max(pts[0][0], pts[3][0]) + 16
+            b.append(text(x_r - 12, y0 + 62, f"{n:02d}", 64, DISPLAY, "400", "none", "end",
+                          f'stroke="{INK}" stroke-width="1.5" stroke-opacity="0.35"'))
+            b.append(f'<rect x="{tx}" y="{y0 + 18}" width="28" height="5" fill="{RED}"/>')
+            for j, line in enumerate(wrap(s.upper(), 14 if len(row) == 3 else 22)):
+                b.append(text(tx, y0 + 80 + j * 24, line, 20.5, DISPLAY, "400", INK, extra='letter-spacing="0.4"'))
+    write("skills.svg", svg(W, H, "".join(b), "Core skills: " + "; ".join(SKILLS)))
 
 
 def footer():
@@ -362,5 +406,5 @@ if __name__ == "__main__":
         section(*s)
     about()
     stack()
-    listgrid("skills.svg", SKILLS, YELLOW, "Core skills")
+    skills()
     footer()
