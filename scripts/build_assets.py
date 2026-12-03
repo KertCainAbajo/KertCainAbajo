@@ -29,7 +29,6 @@ SECTIONS = [
     ("01", "ABOUT ME", "Meanwhile, at the keyboard..."),
     ("02", "TECH STACK", "Tools of the trade."),
     ("03", "CORE SKILLS", "What I bring to every panel."),
-    ("04", "CONTRIBUTIONS", "One commit at a time."),
 ]
 
 # About Me: a "character file" panel + two story panels
