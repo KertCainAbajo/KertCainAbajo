@@ -1,4 +1,4 @@
-name: Generate monochrome contribution graph
+name: Generate comic-themed contribution graph
 
 on:
   schedule:
@@ -18,8 +18,8 @@ jobs:
           github_user_name: KertCainAbajo
           github_token: ${{ secrets.SNAKE_TOKEN || secrets.GITHUB_TOKEN }}
           outputs: |
-            dist/github-contribution-grid-snake.svg?color_snake=%23ffffff&color_dots=%23262626,%234a4a4a,%23737373,%23a6a6a6,%23ffffff
-            dist/github-contribution-grid-snake.gif?color_snake=%23ffffff&color_dots=%23262626,%234a4a4a,%23737373,%23a6a6a6,%23ffffff&color_background=%230b0b0b
+            dist/github-contribution-grid-snake.svg?color_snake=%23d7263d&color_dots=%23e3dccb,%23c9bfa6,%238f887a,%234a463f,%23141414
+            dist/github-contribution-grid-snake.gif?color_snake=%23d7263d&color_dots=%23e3dccb,%23c9bfa6,%238f887a,%234a463f,%23141414&color_background=%23f4efe3
 
       - name: Publish contribution graph
         uses: crazy-max/ghaction-github-pages@v4
