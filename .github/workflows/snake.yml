@@ -12,6 +12,9 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
       - name: Generate contribution snake
         uses: Platane/snk@v3
         with:
@@ -20,6 +23,9 @@ jobs:
           outputs: |
             dist/github-contribution-grid-snake.svg?color_snake=%23d7263d&color_dots=%23e3dccb,%23c9bfa6,%238f887a,%234a463f,%23141414
             dist/github-contribution-grid-snake.gif?color_snake=%23d7263d&color_dots=%23e3dccb,%23c9bfa6,%238f887a,%234a463f,%23141414&color_background=%23f4efe3
+
+      - name: Frame the graph as a comic panel
+        run: python3 scripts/frame_contrib.py dist/github-contribution-grid-snake.svg dist/contrib-comic.svg
 
       - name: Publish contribution graph
         uses: crazy-max/ghaction-github-pages@v4

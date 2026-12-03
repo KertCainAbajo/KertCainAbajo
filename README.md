@@ -24,9 +24,7 @@
 
 <picture><img src="./assets/sec-04-96169fde.svg" width="100%" alt="04 / Contributions" /></picture>
 
-<p align="center">
-  <picture><img src="https://raw.githubusercontent.com/KertCainAbajo/KertCainAbajo/output/github-contribution-grid-snake.gif" width="100%" alt="Animated contribution graph" /></picture>
-</p>
+<picture><img src="https://raw.githubusercontent.com/KertCainAbajo/KertCainAbajo/output/contrib-comic.svg" width="100%" alt="Contribution graph drawn as a comic panel, with a red snake eating through the past year of commits" /></picture>
 
 <br />
 
