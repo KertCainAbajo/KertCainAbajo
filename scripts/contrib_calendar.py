@@ -1,4 +1,4 @@
-"""Draw every year of GitHub contributions as one comic panel, with each day's count printed in its square.
+"""Draw this year's GitHub contributions as a comic panel, with each day's count printed in its square.
 
 usage: python scripts/contrib_calendar.py <github-user> <out.svg>
 
@@ -69,10 +69,9 @@ def collect(user):
         except urllib.error.HTTPError as err:
             print(f"::warning::CONTRIB_TOKEN rejected ({err.code}); using public data only")
             token = ""
-    joined = int(json.loads(get(f"https://api.github.com/users/{user}"))["created_at"][:4])
     today = dt.datetime.now(dt.timezone.utc).date()
     years = {}
-    for y in range(joined, today.year + 1):
+    for y in [today.year]:  # current year only
         days = year_graphql(user, y, token) if token else year_public(user, y)
         years[y] = {d: v for d, v in days.items() if d.year == y and d <= today}
     return years, ("private + public" if token else "public"), today
@@ -101,7 +100,7 @@ def render(user, years, source, today):
          f'<rect x="4" y="4" width="{W - 20}" height="{H - 20}" fill="{PAPER}" stroke="{INK}" stroke-width="4"/>',
          f'<rect x="6" y="6" width="{W - 24}" height="{H - 24}" fill="url(#fd)" opacity="0.06"/>',
          f'<rect x="22" y="22" width="{len(order) and 330}" height="30" fill="{YELLOW}" stroke="{INK}" stroke-width="3"/>',
-         text(36, 42, f"DAILY LOG  -  {min(order)} TO NOW", 14, TYPE, extra='font-weight="700" letter-spacing="1"')]
+         text(36, 42, f"DAILY LOG  -  {min(order)}", 14, TYPE, extra='font-weight="700" letter-spacing="1"')]
     label = f"{total:,} CONTRIBUTION{'S' if total != 1 else ''}"
     bw = len(label) * 15 + 40
     b.append(f'<g transform="rotate(-2 {W - 40 - bw / 2} 38)"><rect x="{W - 40 - bw}" y="18" width="{bw}" height="40" fill="{INK}"/>'
@@ -160,7 +159,7 @@ def render(user, years, source, today):
     b.append(text(lx + 5 * 18 + 4, H - 30, "MORE", 11, LETTER, GREY, extra='font-weight="900"'))
 
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" '
-            f'aria-label="{escape(label.lower())} since {min(order)}"><title>{escape(label.title())} since {min(order)}</title>'
+            f'aria-label="{escape(label.lower())} in {min(order)}"><title>{escape(label.title())} in {min(order)}</title>'
             f'<defs><pattern id="fd" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">'
             f'<circle cx="4.5" cy="4.5" r="1.5" fill="{INK}"/></pattern></defs>{"".join(b)}</svg>\n')
 
@@ -168,7 +167,7 @@ def render(user, years, source, today):
 if __name__ == "__main__":
     user, out = sys.argv[1], sys.argv[2]
     years, source, today = collect(user)
-    if sum(len(v) for v in years.values()) < 30:  # fetch/parse failed: keep the last good image
+    if sum(len(v) for v in years.values()) < 1:  # fetch/parse failed: keep the last good image
         sys.exit("too little calendar data parsed; not publishing")
     open(out, "w", encoding="utf-8").write(render(user, years, source, today))
     print(f"wrote {out} ({source}): {sum(c for y in years.values() for c, _ in y.values())} contributions, years {sorted(years)}")
