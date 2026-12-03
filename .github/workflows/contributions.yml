@@ -1,6 +1,6 @@
 name: Update comic contribution calendar
 
-# Redraws the calendar from GitHub's public contribution data.
+# Redraws the calendar for every year since the account was created.
 # Commits to this repo update it right away; activity anywhere else is picked up by the hourly run.
 on:
   schedule:
@@ -24,6 +24,9 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Draw the calendar
+        env:
+          # personal access token (scope read:user) so private contributions are included
+          CONTRIB_TOKEN: ${{ secrets.CONTRIB_TOKEN || secrets.SNAKE_TOKEN }}
         run: |
           mkdir -p out
           python3 scripts/contrib_calendar.py ${{ github.repository_owner }} out/contrib-comic.svg

@@ -24,7 +24,7 @@
 
 <picture><img src="./assets/sec-04-96169fde.svg" width="100%" alt="04 / Contributions" /></picture>
 
-<picture><img src="https://raw.githubusercontent.com/KertCainAbajo/KertCainAbajo/output/contrib-comic.svg" width="100%" alt="Contribution calendar for the last 12 months, drawn as a comic panel" /></picture>
+<picture><img src="https://raw.githubusercontent.com/KertCainAbajo/KertCainAbajo/output/contrib-comic.svg" width="100%" alt="All-time contribution calendar, one row per year, with each day's count printed in its square" /></picture>
 
 <br />
 
