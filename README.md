@@ -12,6 +12,8 @@
 
 <picture><img src="./assets/sec-02-eabca762.svg" width="100%" alt="02 / Tech stack — tools of the trade" /></picture>
 
+<picture><img src="./assets/cubes-26026729.svg" width="100%" alt="Three spinning 3D cubes showing my stack. Frontend: HTML, CSS, JavaScript, React, TypeScript. Backend: PHP, Laravel, MySQL, MongoDB. Mobile and tools: Flutter, Dart, Expo, Git, GitHub, Postman." /></picture>
+
 <picture><img src="./assets/stack-519c10aa.svg" width="100%" alt="Tech stack. Frontend: HTML, CSS, JavaScript, React, TypeScript. Backend and data: PHP, Laravel, MySQL, MongoDB. Mobile and tools: Flutter, Dart, Expo Go, Git, GitHub, Postman, phpMyAdmin, VS Code." /></picture>
 
 <br />

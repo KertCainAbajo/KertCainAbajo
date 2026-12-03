@@ -375,6 +375,87 @@ def skills():
     write("skills.svg", svg(W, H, "".join(b), "Core skills: " + "; ".join(SKILLS)))
 
 
+# ---------------------------------------------------------------- 3D cubes
+# Each cube is real 3D math: for every keyframe the faces are rotated, lit and
+# projected, and each face's 2D affine matrix is baked into CSS keyframes.
+CUBES = [
+    ("FRONTEND", [("HTML", "html5"), ("CSS", "css"), ("JS", "javascript"), ("REACT", "react"), ("TS", "typescript"), ("UI", None)]),
+    ("BACKEND", [("PHP", "php"), ("LARAVEL", "laravel"), ("MYSQL", "mysql"), ("MONGODB", "mongodb"), ("API", None), ("DB", None)]),
+    ("MOBILE", [("FLUTTER", "flutter"), ("DART", "dart"), ("EXPO", "expo"), ("GIT", "git"), ("GITHUB", "github"), ("POSTMAN", "postman")]),
+]
+CUBE_FACES = [  # (normal, u axis, v axis) - local x runs along u, local y (down) along v
+    ((0, 0, 1), (1, 0, 0), (0, -1, 0)),
+    ((1, 0, 0), (0, 0, -1), (0, -1, 0)),
+    ((0, 0, -1), (-1, 0, 0), (0, -1, 0)),
+    ((-1, 0, 0), (0, 0, 1), (0, -1, 0)),
+    ((0, 1, 0), (1, 0, 0), (0, 0, 1)),
+    ((0, -1, 0), (1, 0, 0), (0, 0, -1)),
+]
+
+
+def cubes():
+    H, frames, period = 330, 72, 14
+    tilt = math.radians(24)
+    light = (-0.45, 0.6, 0.66)
+    size = 62  # half edge length on screen
+    centers = [(190, 170), (500, 170), (810, 170)]
+
+    def rot(v, th):
+        x, y, z = v
+        x, z = x * math.cos(th) + z * math.sin(th), -x * math.sin(th) + z * math.cos(th)  # about Y
+        y, z = y * math.cos(tilt) - z * math.sin(tilt), y * math.sin(tilt) + z * math.cos(tilt)  # about X
+        return x, y, z
+
+    b = [panel(4, 4, W - 16, H - 16, PAPER, shadow=8, sw=4),
+         f'<rect x="6" y="6" width="{W - 20}" height="{H - 20}" fill="url(#dots)" opacity="0.06"/>']
+    c, _ = caption(22, 22, "FIG. 02 - THE STACK, IN 3D", 13)
+    b.append(c)
+    css = []
+    for ci, ((label, faces), (cx, cy)) in enumerate(zip(CUBES, centers)):
+        delay = -period * ci / 3
+        # ground shadow + speed rings
+        b.append(f'<ellipse cx="{cx}" cy="{cy + size * 1.75}" rx="{size * 1.35}" ry="{size * 0.22}" fill="{INK}" opacity="0.18"/>')
+        b.append(f'<circle cx="{cx}" cy="{cy}" r="{size * 1.9}" fill="none" stroke="{INK}" stroke-opacity="0.07" stroke-width="10" stroke-dasharray="4 18"/>')
+        for fi, ((n, u, v), (name, slug)) in enumerate(zip(CUBE_FACES, faces)):
+            mat, vis, shade = [], [], []
+            for k in range(frames + 1):
+                th = 2 * math.pi * k / frames
+                nr, ur, vr = rot(n, th), rot(u, th), rot(v, th)
+                s = size / 100  # local face coords run -100..100
+                a_, b_ = ur[0] * s, -ur[1] * s
+                c_, d_ = vr[0] * s, -vr[1] * s
+                e_, f_ = cx + nr[0] * size, cy - nr[1] * size
+                mat.append(f"matrix({a_:.4f},{b_:.4f},{c_:.4f},{d_:.4f},{e_:.2f},{f_:.2f})")
+                vis.append(1 if nr[2] > 0.02 else 0)
+                lit = max(0.0, nr[0] * light[0] + nr[1] * light[1] + nr[2] * light[2])
+                shade.append(0.28 * (1 - lit))
+            cls = f"c{ci}f{fi}"
+            pct = lambda k: f"{100 * k / frames:.3f}%"
+            css.append(f"@keyframes {cls}m{{" + "".join(f"{pct(k)}{{transform:{m}}}" for k, m in enumerate(mat)) + "}")
+            css.append(f"@keyframes {cls}v{{" + "".join(f"{pct(k)}{{opacity:{o}}}" for k, o in enumerate(vis)) + "}")
+            css.append(f"@keyframes {cls}s{{" + "".join(f"{pct(k)}{{opacity:{o:.3f}}}" for k, o in enumerate(shade)) + "}")
+            css.append(f".{cls}{{transform:{mat[0]};opacity:{vis[0]};animation:{cls}m {period}s linear {delay:.2f}s infinite,"
+                       f"{cls}v {period}s step-end {delay:.2f}s infinite}}"
+                       f".{cls} .sh{{opacity:{shade[0]:.3f};animation:{cls}s {period}s linear {delay:.2f}s infinite}}")
+            fill = YELLOW if fi % 2 == 0 else PAPER
+            inner = (f'<rect x="-100" y="-100" width="200" height="200" fill="{fill}"/>'
+                     f'<rect x="-100" y="-100" width="200" height="200" fill="url(#dotsBig)" opacity="0.12"/>')
+            if slug:
+                inner += icon(slug, -42, -78, 84)
+            else:
+                inner += text(0, 12, name, 84, DISPLAY, "400", INK, "middle")
+            inner += text(0, 74, name, 30, DISPLAY, "400", INK, "middle", 'letter-spacing="2"') if slug else ""
+            inner += (f'<rect class="sh" x="-100" y="-100" width="200" height="200" fill="{INK}"/>'
+                      f'<rect x="-100" y="-100" width="200" height="200" fill="none" stroke="{INK}" stroke-width="9" stroke-linejoin="round"/>')
+            b.append(f'<g class="{cls}">{inner}</g>')
+        # label tag
+        b.append(f'<rect x="{cx - 62}" y="{H - 56}" width="124" height="28" fill="{INK}"/>'
+                 + text(cx, H - 36, label, 17, LETTER, "900", YELLOW, "middle", 'letter-spacing="2"'))
+    css.append("@media (prefers-reduced-motion:reduce){g[class^=c]{animation:none!important}g[class^=c] .sh{animation:none!important}}")
+    alt = "Three spinning 3D cubes: " + "; ".join(f"{l}: {', '.join(n for n, _ in f)}" for l, f in CUBES)
+    write("cubes.svg", svg(W, H, "".join(b), alt, "".join(css)))
+
+
 def footer():
     H = 250
     b = [panel(4, 4, W - 16, H - 16, PAPER, shadow=8, sw=4),
@@ -404,6 +485,7 @@ if __name__ == "__main__":
     for s in SECTIONS:
         section(*s)
     about()
+    cubes()
     stack()
     skills()
     footer()
