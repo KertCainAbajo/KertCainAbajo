@@ -1,6 +1,6 @@
 <div align="center">
 
-<picture><img src="./assets/hero.svg" width="100%" alt="Kert Cain Arvie P. Abajo — IT graduate, web and mobile developer. I build web and mobile systems that solve real, practical problems." /></picture>
+<picture><img src="./assets/hero-v2.svg" width="100%" alt="Kert Cain Arvie P. Abajo — IT graduate, web and mobile developer. I build web and mobile systems that solve real, practical problems." /></picture>
 
 <a href="https://kertcainabajo.github.io/KertCainAbajo/"><img src="./assets/btn-portrait.svg" width="300" alt="Open the interactive portrait" /></a>
 

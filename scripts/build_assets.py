@@ -164,7 +164,7 @@ def hero():
     style = (".pop{transform-box:fill-box;transform-origin:0% 50%;animation:pop .7s cubic-bezier(.2,1.4,.4,1) .3s backwards}"
              "@keyframes pop{0%{opacity:0;transform:scale(.6)}100%{opacity:1;transform:scale(1)}}"
              "@media (prefers-reduced-motion:reduce){.pop{animation:none}}")
-    write("hero.svg", svg(W, H, "".join(b), f"{NAME_TOP} {NAME_BIG} - {ROLE}. {' '.join(HERO_BUBBLE)}", style))
+    write("hero-v2.svg", svg(W, H, "".join(b), f"{NAME_TOP} {NAME_BIG} - {ROLE}. {' '.join(HERO_BUBBLE)}", style))
 
 
 # ---------------------------------------------------------------- section headers
