@@ -4,6 +4,8 @@ Edit the CONTENT section below, then run:  python scripts/build_assets.py
 (run scripts/make_portrait.py first if you change the photo)
 """
 import base64
+import hashlib
+import re
 import math
 from html import escape
 from pathlib import Path
@@ -121,8 +123,23 @@ def svg(w, h, body, title, style=""):
 
 
 def write(name, content):
-    (OUT / name).write_text(content, encoding="utf-8")
-    print("wrote", name, len(content.encode()), "bytes")
+    """Save as <stem>-<content hash>.svg and point README.md at it.
+
+    GitHub and browsers cache images by URL, so a new filename on every change
+    makes edits show up immediately instead of after the cache expires.
+    """
+    stem = name[:-4]
+    old = re.compile(rf"^{re.escape(stem)}(-v2|-[0-9a-f]{{8}})?\.svg$")
+    final = f"{stem}-{hashlib.sha1(content.encode()).hexdigest()[:8]}.svg"
+    for f in OUT.glob("*.svg"):
+        if old.match(f.name) and f.name != final:
+            f.unlink()
+    (OUT / final).write_text(content, encoding="utf-8")
+    readme = ROOT / "README.md"
+    md = readme.read_text(encoding="utf-8")
+    md = re.sub(rf"\./assets/{re.escape(stem)}(-v2|-[0-9a-f]{{8}})?\.svg", f"./assets/{final}", md)
+    readme.write_text(md, encoding="utf-8")
+    print("wrote", final, len(content.encode()), "bytes")
 
 
 # ---------------------------------------------------------------- hero
@@ -171,7 +188,7 @@ def hero():
     style = (".pop{transform-box:fill-box;transform-origin:0% 50%;animation:pop .7s cubic-bezier(.2,1.4,.4,1) .3s backwards}"
              "@keyframes pop{0%{opacity:0;transform:scale(.6)}100%{opacity:1;transform:scale(1)}}"
              "@media (prefers-reduced-motion:reduce){.pop{animation:none}}")
-    write("hero-v2.svg", svg(W, H, "".join(b), f"{NAME_TOP} {NAME_BIG} - {ROLE}. {' '.join(HERO_BUBBLE)}", style))
+    write("hero.svg", svg(W, H, "".join(b), f"{NAME_TOP} {NAME_BIG} - {ROLE}. {' '.join(HERO_BUBBLE)}", style))
 
 
 # ---------------------------------------------------------------- section headers
