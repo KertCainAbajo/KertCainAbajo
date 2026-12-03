@@ -10,7 +10,7 @@
 
 <br /><br />
 
-<picture><img src="./assets/sec-02.svg" width="100%" alt="02 / The arsenal — tech stack and tools" /></picture>
+<picture><img src="./assets/sec-02.svg" width="100%" alt="02 / Tech stack — tools of the trade" /></picture>
 
 <picture><img src="./assets/stack.svg" width="100%" alt="Frontend: HTML, CSS, JavaScript, React, TypeScript. Backend and data: PHP, Laravel, MySQL, MongoDB. Mobile and tools: Flutter, Dart, Expo Go, Git, GitHub, Postman, phpMyAdmin." /></picture>
 
