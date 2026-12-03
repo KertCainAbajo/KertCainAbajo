@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="392" height="60" viewBox="0 0 392 60" role="img" aria-label="Open the interactive portrait"><title>Open the interactive portrait</title><defs>
-  <pattern id="dots" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-    <circle cx="4.5" cy="4.5" r="1.5" fill="#141414"/>
-  </pattern>
-  <pattern id="dotsBig" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-    <circle cx="7" cy="7" r="2.6" fill="#141414"/>
-  </pattern>
-</defs><rect x="9" y="9" width="380" height="44" rx="0" fill="#141414"/><rect x="4" y="4" width="380" height="44" rx="0" fill="#141414" stroke="#141414" stroke-width="3"/><path d="M24 16 L40 26 L24 36 Z" fill="#F2C14E"/><text x="56" y="33" font-family="&#x27;Arial Black&#x27;, &#x27;Segoe UI Black&#x27;, &#x27;Helvetica Neue&#x27;, Arial, sans-serif" font-size="16" font-weight="900" fill="#F4EFE3" text-anchor="start" letter-spacing="1">OPEN THE INTERACTIVE PORTRAIT</text></svg>

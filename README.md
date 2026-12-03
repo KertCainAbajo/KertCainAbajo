@@ -2,14 +2,6 @@
 
 <picture><img src="./assets/hero-v2.svg" width="100%" alt="Kert Cain Arvie P. Abajo — IT graduate, web and mobile developer. I build web and mobile systems that solve real, practical problems." /></picture>
 
-<a href="https://kertcainabajo.github.io/KertCainAbajo/"><img src="./assets/btn-portrait.svg" width="300" alt="Open the interactive portrait" /></a>
-
-<p>
-  <a href="https://github.com/KertCainAbajo?tab=followers"><img src="https://img.shields.io/github/followers/KertCainAbajo?label=FOLLOWERS&style=for-the-badge&labelColor=141414&color=F2C14E" alt="GitHub followers" /></a>
-  <a href="https://github.com/KertCainAbajo?tab=repositories"><img src="https://img.shields.io/github/stars/KertCainAbajo?affiliations=OWNER&label=STARS&style=for-the-badge&labelColor=141414&color=D7263D" alt="GitHub stars" /></a>
-  <a href="https://github.com/KertCainAbajo"><img src="https://komarev.com/ghpvc/?username=KertCainAbajo&label=READERS&style=for-the-badge&color=F4EFE3&labelColor=141414" alt="Profile views" /></a>
-</p>
-
 </div>
 
 <picture><img src="./assets/sec-01.svg" width="100%" alt="01 / About me" /></picture>

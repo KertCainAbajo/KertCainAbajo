@@ -274,13 +274,6 @@ def footer():
     write("footer.svg", svg(W, H, "".join(b), f"“{QUOTE[0]}” - {QUOTE[1]}. To be continued. Thanks for visiting my profile."))
 
 
-def button():
-    H = 60
-    w = 380
-    b = [panel(4, 4, w, 44, INK, shadow=5, sw=3),
-         f'<path d="M24 16 L40 26 L24 36 Z" fill="{YELLOW}"/>',
-         text(56, 33, "OPEN THE INTERACTIVE PORTRAIT", 16, LETTER, "900", PAPER, extra='letter-spacing="1"')]
-    write("btn-portrait.svg", svg(w + 12, H, "".join(b), "Open the interactive portrait"))
 
 
 if __name__ == "__main__":
@@ -291,4 +284,3 @@ if __name__ == "__main__":
     stack()
     listgrid("skills.svg", SKILLS, YELLOW, "Core skills")
     footer()
-    button()
