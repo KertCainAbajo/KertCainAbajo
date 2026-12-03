@@ -28,9 +28,7 @@ SECTIONS = [
     ("02", "THE ARSENAL", "Tools of the trade."),
     ("03", "CORE SKILLS", "What I bring to every panel."),
     ("04", "LEADERSHIP", "Off the screen, still on duty."),
-    ("05", "FEATURED PROJECTS", "Collected issues, so far."),
-    ("06", "NEXT CHAPTER", "Currently exploring..."),
-    ("07", "CONTRIBUTIONS", "One commit at a time."),
+    ("05", "CONTRIBUTIONS", "One commit at a time."),
 ]
 
 ABOUT = [
@@ -60,23 +58,7 @@ LEADERSHIP = [
     ("SITES OFFICER / LEGISLATIVE", "2023 - 2024", "Society of Information Technology Education Students"),
 ]
 
-PROJECTS = [
-    ("ITSO IP MANAGEMENT SYSTEM", "Streamlines the Intellectual Property application process for the Innovation and Technology Support Office.", "DOCUMENT TRACKING / STATUS MONITORING / WORKFLOWS"),
-    ("RPIC RESEARCH MANAGEMENT SYSTEM", "Organizes research workflows, defense schedules, document storage, and publication tracking.", "RESEARCH WORKFLOWS / ACCESSIBILITY / DATA"),
-    ("TECHSUSTAIN", "A Flutter mobile app that encourages eco-friendly habits through tools, tips, and tracking.", "FLUTTER / MOBILE"),
-    ("MECHANIC BOOKING SYSTEM", "A web platform for service selection, repair appointments, and mechanic-side scheduling.", "WEB / SCHEDULING"),
-    ("CROCHET SHOP SYSTEM", "An e-commerce system for browsing handmade products, placing orders, and requesting custom work.", "E-COMMERCE / ORDERS"),
-    ("GYM TIME-IN & TIME-OUT SYSTEM", "Tracks attendance and active memberships using a unique member ID.", "ATTENDANCE / MEMBERSHIPS"),
-    ("ACID REFLUX TRACKER", "Logs meals, symptoms, and habits to help identify possible triggers and show pattern-based risk levels.", "HEALTH / PATTERN TRACKING"),
-]
 
-INTERESTS = [
-    "Scalable web and mobile applications",
-    "AI-assisted development and productivity",
-    "API development and integration",
-    "Software quality assurance and testing",
-    "Modern full-stack development workflows",
-]
 
 QUOTE = ("Great things are done by a series of small things brought together.", "Vincent van Gogh")
 
@@ -288,31 +270,6 @@ def leadership():
     write("leadership.svg", svg(W, H, "".join(b), "; ".join(f"{r} ({y}), {o}" for r, y, o in LEADERSHIP)))
 
 
-def projects():
-    cols = columns(2, gutter=24)
-    cardh, gap = 214, 26
-    rows = (len(PROJECTS) + 1) // 2
-    H = rows * (cardh + gap) + 4
-    b = []
-    for i, (title, desc, tags) in enumerate(PROJECTS):
-        r, c = divmod(i, 2)
-        x, w = cols[c]
-        full = i == len(PROJECTS) - 1 and len(PROJECTS) % 2
-        if full:
-            x, w = 4, W - 8 - 7
-        y = 4 + r * (cardh + gap)
-        b.append(panel(x, y, w, cardh))
-        b.append(f'<path d="M{x + w - 110} {y + cardh} L{x + w} {y + cardh - 110} L{x + w} {y + cardh} Z" fill="url(#dotsBig)" opacity="0.25"/>')
-        b.append(f'<rect x="{x}" y="{y}" width="{w}" height="58" fill="{YELLOW if i % 2 == 0 else PAPER2}" stroke="{INK}" stroke-width="3.5"/>')
-        b.append(f'<rect x="{x}" y="{y}" width="66" height="58" fill="{INK}"/>'
-                 + text(x + 33, y + 42, f"#{i + 1:02d}", 28, DISPLAY, "400", YELLOW if i % 2 == 0 else PAPER, "middle"))
-        tsize = min(26, (w - 100) / (len(title) * 0.47))
-        b.append(text(x + 82, y + 29 + tsize * 0.42, title, round(tsize, 1), DISPLAY, "400", INK, extra='letter-spacing="0.5"'))
-        for j, line in enumerate(wrap(desc, 98 if full else 50)):
-            b.append(text(x + 22, y + 92 + j * 23, line, 15.5, BODY, "500"))
-        b.append(f'<line x1="{x + 22}" y1="{y + cardh - 46}" x2="{x + 60}" y2="{y + cardh - 46}" stroke="{RED}" stroke-width="4"/>')
-        b.append(text(x + 22, y + cardh - 20, tags, 13, TYPE, "700", GREY, extra='letter-spacing="0.5"'))
-    write("projects.svg", svg(W, H, "".join(b), " | ".join(f"{t}: {d}" for t, d, _ in PROJECTS)))
 
 
 def footer():
@@ -354,7 +311,5 @@ if __name__ == "__main__":
     stack()
     listgrid("skills.svg", SKILLS, YELLOW, "Core skills")
     leadership()
-    projects()
-    listgrid("interests.svg", INTERESTS, RED, "Current interests")
     footer()
     button()

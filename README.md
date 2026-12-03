@@ -55,19 +55,7 @@
 
 <br /><br />
 
-<picture><img src="./assets/sec-05.svg" width="100%" alt="05 / Featured projects" /></picture>
-
-<picture><img src="./assets/projects.svg" width="100%" alt="01 ITSO IP Management System: streamlines the Intellectual Property application process for the Innovation and Technology Support Office. 02 RPIC Research Management System: organizes research workflows, defense schedules, document storage, and publication tracking. 03 TechSustain: a Flutter mobile app that encourages eco-friendly habits through tools, tips, and tracking. 04 Mechanic Booking System: a web platform for service selection, repair appointments, and mechanic-side scheduling. 05 Crochet Shop System: an e-commerce system for browsing handmade products, placing orders, and requesting custom work. 06 Gym Time-in and Time-out System: tracks attendance and active memberships using a unique member ID. 07 Acid Reflux Tracker: logs meals, symptoms, and habits to help identify possible triggers and show pattern-based risk levels." /></picture>
-
-<br /><br />
-
-<picture><img src="./assets/sec-06.svg" width="100%" alt="06 / Next chapter — current interests" /></picture>
-
-<picture><img src="./assets/interests.svg" width="100%" alt="Current interests: scalable web and mobile applications; AI-assisted development and productivity; API development and integration; software quality assurance and testing; modern full-stack development workflows." /></picture>
-
-<br /><br />
-
-<picture><img src="./assets/sec-07.svg" width="100%" alt="07 / Contributions" /></picture>
+<picture><img src="./assets/sec-05.svg" width="100%" alt="05 / Contributions" /></picture>
 
 <p align="center">
   <picture><img src="https://raw.githubusercontent.com/KertCainAbajo/KertCainAbajo/output/github-contribution-grid-snake.gif" width="100%" alt="Animated contribution graph" /></picture>
