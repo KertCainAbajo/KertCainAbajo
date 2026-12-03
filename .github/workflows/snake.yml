@@ -30,12 +30,17 @@ jobs:
             dist/github-contribution-grid-snake.gif?color_snake=%23d7263d&color_dots=%23e3dccb,%23c9bfa6,%238f887a,%234a463f,%23141414&color_background=%23f4efe3
 
       - name: Frame the graph as a comic panel
-        run: python3 scripts/frame_contrib.py dist/github-contribution-grid-snake.svg dist/contrib-comic.svg
+        # dist/ is written by snk's container as root, so build the published folder separately
+        run: |
+          ls -la dist
+          mkdir -p out
+          cp dist/* out/
+          python3 scripts/frame_contrib.py dist/github-contribution-grid-snake.svg out/contrib-comic.svg
 
       - name: Publish contribution graph
         uses: crazy-max/ghaction-github-pages@v4
         with:
-          build_dir: dist
+          build_dir: out
           target_branch: output
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
