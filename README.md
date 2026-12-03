@@ -6,7 +6,7 @@
 
 <picture><img src="./assets/sec-01.svg" width="100%" alt="01 / About me" /></picture>
 
-<picture><img src="./assets/about.svg" width="100%" alt="Profile: I am a Bachelor of Science in Information Technology graduate from the University of the Immaculate Conception. I build web applications, mobile apps, and digital systems that address practical needs. Approach: I work across frontend and backend development, with a focus on efficient, user-centered solutions. I use AI-assisted tools to support productivity, code quality, and problem-solving. Career focus: I aim to apply my technical and leadership experience to improve how organizations work through useful digital systems. I keep learning and follow modern development practices." /></picture>
+<picture><img src="./assets/about.svg" width="100%" alt="Character file — Name: Kert Cain Arvie P. Abajo; Degree: BS Information Technology; School: University of the Immaculate Conception; Class: Web and Mobile Developer. I build web applications, mobile apps, and digital systems that address practical needs. Approach — front to back: I work across frontend and backend development, with a focus on efficient, user-centered solutions. I use AI-assisted tools to support productivity, code quality, and problem-solving. Career focus — better systems, better work: I aim to apply my technical and leadership experience to improve how organizations work through useful digital systems. I keep learning and follow modern development practices." /></picture>
 
 <br /><br />
 

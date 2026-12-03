@@ -30,10 +30,17 @@ SECTIONS = [
     ("04", "CONTRIBUTIONS", "One commit at a time."),
 ]
 
-ABOUT = [
-    ("PROFILE", "I am a Bachelor of Science in Information Technology graduate from the University of the Immaculate Conception. I build web applications, mobile apps, and digital systems that address practical needs."),
-    ("APPROACH", "I work across frontend and backend development, with a focus on efficient, user-centered solutions. I use AI-assisted tools to support productivity, code quality, and problem-solving."),
-    ("CAREER FOCUS", "I aim to apply my technical and leadership experience to improve how organizations work through useful digital systems. I keep learning and follow modern development practices."),
+# About Me: a "character file" panel + two story panels
+ABOUT_FILE = [
+    ("NAME", "Kert Cain Arvie P. Abajo"),
+    ("DEGREE", "BS Information Technology"),
+    ("SCHOOL", "University of the Immaculate Conception"),
+    ("CLASS", "Web & Mobile Developer"),
+]
+ABOUT_PROFILE = "I build web applications, mobile apps, and digital systems that address practical needs."
+ABOUT_PANELS = [
+    ("APPROACH", "FRONT TO BACK.", "I work across frontend and backend development, with a focus on efficient, user-centered solutions. I use AI-assisted tools to support productivity, code quality, and problem-solving."),
+    ("CAREER FOCUS", "BETTER SYSTEMS, BETTER WORK.", "I aim to apply my technical and leadership experience to improve how organizations work through useful digital systems. I keep learning and follow modern development practices."),
 ]
 
 STACK = [
@@ -188,19 +195,75 @@ def columns(n, gutter=22, shadow=7):
     return [(4 + i * (w + gutter), w) for i in range(n)]
 
 
+def poly(points, fill=PAPER, shadow=7, sw=3.5):
+    pts = " ".join(f"{x:.1f},{y:.1f}" for x, y in points)
+    sh = " ".join(f"{x + shadow:.1f},{y + shadow:.1f}" for x, y in points)
+    return (f'<polygon points="{sh}" fill="{INK}"/>'
+            f'<polygon points="{pts}" fill="{fill}" stroke="{INK}" stroke-width="{sw}" stroke-linejoin="miter"/>')
+
+
+def panel_no(x, y, n):
+    return (f'<circle cx="{x}" cy="{y}" r="13" fill="{INK}"/>'
+            + text(x, y + 5, str(n), 14, DISPLAY, "400", PAPER, "middle"))
+
+
 def about():
-    cols = columns(3)
-    wrapped = [wrap(body, 34) for _, body in ABOUT]
-    H = 96 + max(len(l) for l in wrapped) * 23 + 30
-    b = []
-    for (x, w), (label, _), lines in zip(cols, ABOUT, wrapped):
-        b.append(panel(x, 4, w, H - 16))
-        b.append(f'<path d="M{x + w - 70} {4} L{x + w} 4 L{x + w} 74 Z" fill="url(#dotsBig)" opacity="0.35"/>')
-        c, _ = caption(x - 4, 22, label, 15)
+    H, top, bot = 440, 4, 440 - 12
+    split_top, split_bot, gutter = 572, 532, 22  # slanted gutter between left and right
+    def edge(y):  # x of the slanted gutter's left side at height y
+        return split_top + (split_bot - split_top) * (y - top) / (bot - top)
+    mid = 4 + (bot - 4) / 2
+    b = ['<clipPath id="pA"><polygon points="4,4 %.1f,4 %.1f,%d 4,%d"/></clipPath>' % (split_top, split_bot, bot, bot)]
+
+    # ---- panel 1: character file
+    b.append(poly([(4, top), (split_top, top), (split_bot, bot), (4, bot)]))
+    b.append(f'<g clip-path="url(#pA)"><rect x="4" y="{bot - 150}" width="600" height="150" fill="url(#dots)" opacity="0.10"/>'
+             f'<circle cx="{split_bot - 10}" cy="{bot}" r="150" fill="url(#dotsBig)" opacity="0.18"/></g>')
+    c, cw = caption(22, 22, "CHARACTER FILE  /  KCA-01", 14, INK)
+    b.append(c.replace(f'fill="{INK}" text-anchor', f'fill="{YELLOW}" text-anchor'))
+    b.append(panel_no(split_top - 34, 37, 1))
+    # dossier rows
+    y = 98
+    for label, value in ABOUT_FILE:
+        b.append(text(26, y, label, 12, TYPE, "700", GREY, extra='letter-spacing="2"'))
+        size = 19 if len(value) < 30 else 16.5
+        b.append(text(120, y, value, size, BODY, "700"))
+        b.append(f'<line x1="26" y1="{y + 14}" x2="{edge(y + 14) - 24:.0f}" y2="{y + 14}" stroke="{INK}" stroke-opacity="0.25" stroke-width="1.5" stroke-dasharray="1 5" stroke-linecap="round"/>')
+        y += 52
+    # profile line as a narration box
+    lines = wrap(ABOUT_PROFILE, 46)
+    bh = 30 + len(lines) * 24
+    by = y + 8
+    b.append(f'<rect x="31" y="{by + 5}" width="460" height="{bh}" fill="{INK}"/>'
+             f'<rect x="26" y="{by}" width="460" height="{bh}" fill="{YELLOW}" stroke="{INK}" stroke-width="3"/>')
+    for i, line in enumerate(lines):
+        b.append(text(44, by + 30 + i * 24, line, 16.5, BODY, "700"))
+
+    # ---- panels 2 and 3: stacked on the right, sharing the slanted gutter
+    for k, (label, lead, body) in enumerate(ABOUT_PANELS):
+        y0 = top if k == 0 else mid + gutter / 2
+        y1 = mid - gutter / 2 if k == 0 else bot
+        x0t, x0b = edge(y0) + gutter, edge(y1) + gutter
+        b.append(poly([(x0t, y0), (W - 16, y0), (W - 16, y1), (x0b, y1)], PAPER if k == 0 else "#FFFFFF"))
+        if k == 0:  # faint speed lines
+            b.append(f'<clipPath id="pB"><polygon points="{x0t:.1f},{y0} {W - 16},{y0} {W - 16},{y1} {x0b:.1f},{y1}"/></clipPath><g clip-path="url(#pB)">')
+            for i in range(14):
+                yy = y0 + 10 + i * 14
+                b.append(f'<line x1="{W - 260 + (i % 3) * 40}" y1="{yy}" x2="{W}" y2="{yy}" stroke="{INK}" stroke-opacity="0.06" stroke-width="{2 + i % 3}"/>')
+            b.append('</g>')
+        else:
+            b.append(f'<path d="M{W - 16} {y1 - 120} L{W - 16} {y1} L{W - 136} {y1} Z" fill="url(#dotsBig)" opacity="0.22"/>')
+        tx = max(x0t, x0b) + 20
+        c, _ = caption(tx - 2, y0 + 16, label, 13)
         b.append(c)
-        for i, line in enumerate(lines):
-            b.append(text(x + 20, 92 + i * 23, line, 15.5, BODY, "500"))
-    write("about.svg", svg(W, H, "".join(b), " ".join(f"{t}: {d}" for t, d in ABOUT)))
+        b.append(panel_no(W - 40, y0 + 30, k + 2))
+        b.append(text(tx, y0 + 82, lead, 25, DISPLAY, "400", RED if k == 0 else INK, extra='letter-spacing="0.5"'))
+        for i, line in enumerate(wrap(body, 50)):
+            b.append(text(tx, y0 + 110 + i * 21, line, 14.5, BODY, "500"))
+
+    alt = ("Character file: " + "; ".join(f"{l}: {v}" for l, v in ABOUT_FILE) + ". " + ABOUT_PROFILE + " "
+           + " ".join(f"{l}: {d}" for l, _, d in ABOUT_PANELS))
+    write("about.svg", svg(W, H, "".join(b), alt))
 
 
 def chips(x, y, maxw, items, size=15):
