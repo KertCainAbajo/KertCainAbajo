@@ -27,8 +27,7 @@ SECTIONS = [
     ("01", "ABOUT ME", "Meanwhile, at the keyboard..."),
     ("02", "THE ARSENAL", "Tools of the trade."),
     ("03", "CORE SKILLS", "What I bring to every panel."),
-    ("04", "LEADERSHIP", "Off the screen, still on duty."),
-    ("05", "CONTRIBUTIONS", "One commit at a time."),
+    ("04", "CONTRIBUTIONS", "One commit at a time."),
 ]
 
 ABOUT = [
@@ -53,10 +52,6 @@ SKILLS = [
     "Technical documentation & reporting",
 ]
 
-LEADERSHIP = [
-    ("CCS OFFICER / AUDITOR", "2024 - 2025", "College of Computer Studies"),
-    ("SITES OFFICER / LEGISLATIVE", "2023 - 2024", "Society of Information Technology Education Students"),
-]
 
 
 
@@ -255,21 +250,6 @@ def listgrid(name, items, accent, title, numbered=True):
     write(name, svg(W, H, "".join(b), title + ": " + "; ".join(items)))
 
 
-def leadership():
-    cols = columns(2, gutter=24)
-    H = 170
-    b = []
-    for (x, w), (role, years, org) in zip(cols, LEADERSHIP):
-        b.append(panel(x, 4, w, H - 16))
-        b.append(f'<rect x="{x + w - 120}" y="6" width="118" height="{H - 20}" fill="url(#dotsBig)" opacity="0.13"/>')
-        c, _ = caption(x + 18, 22, years, 14, RED)
-        b.append(c.replace(f'fill="{INK}" text-anchor', f'fill="{PAPER}" text-anchor'))
-        b.append(text(x + 20, 98, role, 30, DISPLAY, "400", INK, extra='letter-spacing="0.5"'))
-        for i, line in enumerate(wrap(org, 40)):
-            b.append(text(x + 20, 128 + i * 20, line, 15, TYPE, "700", GREY))
-    write("leadership.svg", svg(W, H, "".join(b), "; ".join(f"{r} ({y}), {o}" for r, y, o in LEADERSHIP)))
-
-
 
 
 def footer():
@@ -310,6 +290,5 @@ if __name__ == "__main__":
     about()
     stack()
     listgrid("skills.svg", SKILLS, YELLOW, "Core skills")
-    leadership()
     footer()
     button()

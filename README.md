@@ -49,13 +49,7 @@
 
 <br /><br />
 
-<picture><img src="./assets/sec-04.svg" width="100%" alt="04 / Leadership" /></picture>
-
-<picture><img src="./assets/leadership.svg" width="100%" alt="CCS Officer / Auditor, 2024–2025, College of Computer Studies. SITES Officer / Legislative, 2023–2024, Society of Information Technology Education Students." /></picture>
-
-<br /><br />
-
-<picture><img src="./assets/sec-05.svg" width="100%" alt="05 / Contributions" /></picture>
+<picture><img src="./assets/sec-04.svg" width="100%" alt="04 / Contributions" /></picture>
 
 <p align="center">
   <picture><img src="https://raw.githubusercontent.com/KertCainAbajo/KertCainAbajo/output/github-contribution-grid-snake.gif" width="100%" alt="Animated contribution graph" /></picture>
