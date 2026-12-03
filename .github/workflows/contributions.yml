@@ -26,7 +26,7 @@ jobs:
       - name: Draw the calendar
         env:
           # personal access token (scope read:user) so private contributions are included
-          CONTRIB_TOKEN: ${{ secrets.CONTRIB_TOKEN || secrets.SNAKE_TOKEN }}
+          CONTRIB_TOKEN: ${{ secrets.CONTRIB_TOKEN }}
         run: |
           mkdir -p out
           python3 scripts/contrib_calendar.py ${{ github.repository_owner }} out/contrib-comic.svg
