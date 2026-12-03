@@ -1,6 +1,6 @@
 <div align="center">
 
-<a><img src="./assets/hero.svg" width="100%" alt="Kert Cain Arvie P. Abajo — IT graduate, web and mobile developer. I build web and mobile systems that solve real, practical problems." /></a>
+<picture><img src="./assets/hero.svg" width="100%" alt="Kert Cain Arvie P. Abajo — IT graduate, web and mobile developer. I build web and mobile systems that solve real, practical problems." /></picture>
 
 <a href="https://kertcainabajo.github.io/KertCainAbajo/"><img src="./assets/btn-portrait.svg" width="300" alt="Open the interactive portrait" /></a>
 
@@ -12,70 +12,70 @@
 
 </div>
 
-<a><img src="./assets/sec-01.svg" width="100%" alt="01 / About me" /></a>
+<picture><img src="./assets/sec-01.svg" width="100%" alt="01 / About me" /></picture>
 
-<a><img src="./assets/about.svg" width="100%" alt="Profile: I am a Bachelor of Science in Information Technology graduate from the University of the Immaculate Conception. I build web applications, mobile apps, and digital systems that address practical needs. Approach: I work across frontend and backend development, with a focus on efficient, user-centered solutions. I use AI-assisted tools to support productivity, code quality, and problem-solving. Career focus: I aim to apply my technical and leadership experience to improve how organizations work through useful digital systems. I keep learning and follow modern development practices." /></a>
+<picture><img src="./assets/about.svg" width="100%" alt="Profile: I am a Bachelor of Science in Information Technology graduate from the University of the Immaculate Conception. I build web applications, mobile apps, and digital systems that address practical needs. Approach: I work across frontend and backend development, with a focus on efficient, user-centered solutions. I use AI-assisted tools to support productivity, code quality, and problem-solving. Career focus: I aim to apply my technical and leadership experience to improve how organizations work through useful digital systems. I keep learning and follow modern development practices." /></picture>
 
 <br /><br />
 
-<a><img src="./assets/sec-02.svg" width="100%" alt="02 / The arsenal — tech stack and tools" /></a>
+<picture><img src="./assets/sec-02.svg" width="100%" alt="02 / The arsenal — tech stack and tools" /></picture>
 
-<a><img src="./assets/stack.svg" width="100%" alt="Frontend: HTML, CSS, JavaScript, React, TypeScript. Backend and data: PHP, Laravel, MySQL, MongoDB. Mobile and tools: Flutter, Dart, Expo Go, Git, GitHub, Postman, phpMyAdmin." /></a>
+<picture><img src="./assets/stack.svg" width="100%" alt="Frontend: HTML, CSS, JavaScript, React, TypeScript. Backend and data: PHP, Laravel, MySQL, MongoDB. Mobile and tools: Flutter, Dart, Expo Go, Git, GitHub, Postman, phpMyAdmin." /></picture>
 
 <p align="center">
-  <a><img src="https://img.shields.io/badge/HTML5-141414?style=for-the-badge&logo=html5&logoColor=F2C14E" alt="HTML5" /></a>
-  <a><img src="https://img.shields.io/badge/CSS3-141414?style=for-the-badge&logo=css3&logoColor=F2C14E" alt="CSS3" /></a>
-  <a><img src="https://img.shields.io/badge/JavaScript-141414?style=for-the-badge&logo=javascript&logoColor=F2C14E" alt="JavaScript" /></a>
-  <a><img src="https://img.shields.io/badge/TypeScript-141414?style=for-the-badge&logo=typescript&logoColor=F2C14E" alt="TypeScript" /></a>
-  <a><img src="https://img.shields.io/badge/React-141414?style=for-the-badge&logo=react&logoColor=F2C14E" alt="React" /></a>
-  <a><img src="https://img.shields.io/badge/PHP-141414?style=for-the-badge&logo=php&logoColor=F2C14E" alt="PHP" /></a>
-  <a><img src="https://img.shields.io/badge/Laravel-141414?style=for-the-badge&logo=laravel&logoColor=F2C14E" alt="Laravel" /></a>
-  <a><img src="https://img.shields.io/badge/Flutter-141414?style=for-the-badge&logo=flutter&logoColor=F2C14E" alt="Flutter" /></a>
-  <a><img src="https://img.shields.io/badge/Dart-141414?style=for-the-badge&logo=dart&logoColor=F2C14E" alt="Dart" /></a>
-  <a><img src="https://img.shields.io/badge/Expo-141414?style=for-the-badge&logo=expo&logoColor=F2C14E" alt="Expo" /></a>
-  <a><img src="https://img.shields.io/badge/MySQL-141414?style=for-the-badge&logo=mysql&logoColor=F2C14E" alt="MySQL" /></a>
-  <a><img src="https://img.shields.io/badge/MongoDB-141414?style=for-the-badge&logo=mongodb&logoColor=F2C14E" alt="MongoDB" /></a>
-  <a><img src="https://img.shields.io/badge/Git-141414?style=for-the-badge&logo=git&logoColor=F2C14E" alt="Git" /></a>
-  <a><img src="https://img.shields.io/badge/GitHub-141414?style=for-the-badge&logo=github&logoColor=F2C14E" alt="GitHub" /></a>
-  <a><img src="https://img.shields.io/badge/Postman-141414?style=for-the-badge&logo=postman&logoColor=F2C14E" alt="Postman" /></a>
-  <a><img src="https://img.shields.io/badge/VS_Code-141414?style=for-the-badge&logo=visualstudiocode&logoColor=F2C14E" alt="VS Code" /></a>
+  <picture><img src="https://img.shields.io/badge/HTML5-141414?style=for-the-badge&logo=html5&logoColor=F2C14E" alt="HTML5" /></picture>
+  <picture><img src="https://img.shields.io/badge/CSS3-141414?style=for-the-badge&logo=css3&logoColor=F2C14E" alt="CSS3" /></picture>
+  <picture><img src="https://img.shields.io/badge/JavaScript-141414?style=for-the-badge&logo=javascript&logoColor=F2C14E" alt="JavaScript" /></picture>
+  <picture><img src="https://img.shields.io/badge/TypeScript-141414?style=for-the-badge&logo=typescript&logoColor=F2C14E" alt="TypeScript" /></picture>
+  <picture><img src="https://img.shields.io/badge/React-141414?style=for-the-badge&logo=react&logoColor=F2C14E" alt="React" /></picture>
+  <picture><img src="https://img.shields.io/badge/PHP-141414?style=for-the-badge&logo=php&logoColor=F2C14E" alt="PHP" /></picture>
+  <picture><img src="https://img.shields.io/badge/Laravel-141414?style=for-the-badge&logo=laravel&logoColor=F2C14E" alt="Laravel" /></picture>
+  <picture><img src="https://img.shields.io/badge/Flutter-141414?style=for-the-badge&logo=flutter&logoColor=F2C14E" alt="Flutter" /></picture>
+  <picture><img src="https://img.shields.io/badge/Dart-141414?style=for-the-badge&logo=dart&logoColor=F2C14E" alt="Dart" /></picture>
+  <picture><img src="https://img.shields.io/badge/Expo-141414?style=for-the-badge&logo=expo&logoColor=F2C14E" alt="Expo" /></picture>
+  <picture><img src="https://img.shields.io/badge/MySQL-141414?style=for-the-badge&logo=mysql&logoColor=F2C14E" alt="MySQL" /></picture>
+  <picture><img src="https://img.shields.io/badge/MongoDB-141414?style=for-the-badge&logo=mongodb&logoColor=F2C14E" alt="MongoDB" /></picture>
+  <picture><img src="https://img.shields.io/badge/Git-141414?style=for-the-badge&logo=git&logoColor=F2C14E" alt="Git" /></picture>
+  <picture><img src="https://img.shields.io/badge/GitHub-141414?style=for-the-badge&logo=github&logoColor=F2C14E" alt="GitHub" /></picture>
+  <picture><img src="https://img.shields.io/badge/Postman-141414?style=for-the-badge&logo=postman&logoColor=F2C14E" alt="Postman" /></picture>
+  <picture><img src="https://img.shields.io/badge/VS_Code-141414?style=for-the-badge&logo=visualstudiocode&logoColor=F2C14E" alt="VS Code" /></picture>
 </p>
 
 <br />
 
-<a><img src="./assets/sec-03.svg" width="100%" alt="03 / Core skills" /></a>
+<picture><img src="./assets/sec-03.svg" width="100%" alt="03 / Core skills" /></picture>
 
-<a><img src="./assets/skills.svg" width="100%" alt="Core skills: web and application development; mobile application development; AI-assisted software development; system design and architecture; software testing and debugging; problem solving and analytical thinking; technical documentation and reporting." /></a>
-
-<br /><br />
-
-<a><img src="./assets/sec-04.svg" width="100%" alt="04 / Leadership" /></a>
-
-<a><img src="./assets/leadership.svg" width="100%" alt="CCS Officer / Auditor, 2024–2025, College of Computer Studies. SITES Officer / Legislative, 2023–2024, Society of Information Technology Education Students." /></a>
+<picture><img src="./assets/skills.svg" width="100%" alt="Core skills: web and application development; mobile application development; AI-assisted software development; system design and architecture; software testing and debugging; problem solving and analytical thinking; technical documentation and reporting." /></picture>
 
 <br /><br />
 
-<a><img src="./assets/sec-05.svg" width="100%" alt="05 / Featured projects" /></a>
+<picture><img src="./assets/sec-04.svg" width="100%" alt="04 / Leadership" /></picture>
 
-<a><img src="./assets/projects.svg" width="100%" alt="01 ITSO IP Management System: streamlines the Intellectual Property application process for the Innovation and Technology Support Office. 02 RPIC Research Management System: organizes research workflows, defense schedules, document storage, and publication tracking. 03 TechSustain: a Flutter mobile app that encourages eco-friendly habits through tools, tips, and tracking. 04 Mechanic Booking System: a web platform for service selection, repair appointments, and mechanic-side scheduling. 05 Crochet Shop System: an e-commerce system for browsing handmade products, placing orders, and requesting custom work. 06 Gym Time-in and Time-out System: tracks attendance and active memberships using a unique member ID. 07 Acid Reflux Tracker: logs meals, symptoms, and habits to help identify possible triggers and show pattern-based risk levels." /></a>
-
-<br /><br />
-
-<a><img src="./assets/sec-06.svg" width="100%" alt="06 / Next chapter — current interests" /></a>
-
-<a><img src="./assets/interests.svg" width="100%" alt="Current interests: scalable web and mobile applications; AI-assisted development and productivity; API development and integration; software quality assurance and testing; modern full-stack development workflows." /></a>
+<picture><img src="./assets/leadership.svg" width="100%" alt="CCS Officer / Auditor, 2024–2025, College of Computer Studies. SITES Officer / Legislative, 2023–2024, Society of Information Technology Education Students." /></picture>
 
 <br /><br />
 
-<a><img src="./assets/sec-07.svg" width="100%" alt="07 / Contributions" /></a>
+<picture><img src="./assets/sec-05.svg" width="100%" alt="05 / Featured projects" /></picture>
+
+<picture><img src="./assets/projects.svg" width="100%" alt="01 ITSO IP Management System: streamlines the Intellectual Property application process for the Innovation and Technology Support Office. 02 RPIC Research Management System: organizes research workflows, defense schedules, document storage, and publication tracking. 03 TechSustain: a Flutter mobile app that encourages eco-friendly habits through tools, tips, and tracking. 04 Mechanic Booking System: a web platform for service selection, repair appointments, and mechanic-side scheduling. 05 Crochet Shop System: an e-commerce system for browsing handmade products, placing orders, and requesting custom work. 06 Gym Time-in and Time-out System: tracks attendance and active memberships using a unique member ID. 07 Acid Reflux Tracker: logs meals, symptoms, and habits to help identify possible triggers and show pattern-based risk levels." /></picture>
+
+<br /><br />
+
+<picture><img src="./assets/sec-06.svg" width="100%" alt="06 / Next chapter — current interests" /></picture>
+
+<picture><img src="./assets/interests.svg" width="100%" alt="Current interests: scalable web and mobile applications; AI-assisted development and productivity; API development and integration; software quality assurance and testing; modern full-stack development workflows." /></picture>
+
+<br /><br />
+
+<picture><img src="./assets/sec-07.svg" width="100%" alt="07 / Contributions" /></picture>
 
 <p align="center">
-  <a><img src="https://raw.githubusercontent.com/KertCainAbajo/KertCainAbajo/output/github-contribution-grid-snake.gif" width="100%" alt="Animated contribution graph" /></a>
+  <picture><img src="https://raw.githubusercontent.com/KertCainAbajo/KertCainAbajo/output/github-contribution-grid-snake.gif" width="100%" alt="Animated contribution graph" /></picture>
 </p>
 
 <br />
 
-<a><img src="./assets/footer.svg" width="100%" alt="“Great things are done by a series of small things brought together.” — Vincent van Gogh. To be continued. Thanks for visiting my profile." /></a>
+<picture><img src="./assets/footer.svg" width="100%" alt="“Great things are done by a series of small things brought together.” — Vincent van Gogh. To be continued. Thanks for visiting my profile." /></picture>
 
 <!--
   Visuals live in ./assets and are generated by scripts/build_assets.py (edit the CONTENT section there, then run it).
